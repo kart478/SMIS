@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum SchoolStatus {
+  ACTIVE
+  SUSPENDED
+  CLOSED
+}
+
+enum UserStatus {
+  INVITED
+  ACTIVE
+  DISABLED
+}
+
+enum PlatformRole {
+  SUPER_ADMIN
+}
+
+enum SchoolRole {
+  SCHOOL_OWNER
+  SCHOOL_ADMIN
+  HEADTEACHER
+  TEACHER
+  ACCOUNTANT
+  STUDENT
+  PARENT
+}
+
+model School {
+  id          String             @id @default(uuid()) @db.Uuid
+  name        String             @db.VarChar(200)
+  slug        String             @unique @db.VarChar(80)
+  status      SchoolStatus       @default(ACTIVE)
+  memberships SchoolMembership[]
+  createdAt   DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime           @updatedAt @db.Timestamptz(3)
+}
+
+model User {
+  id           String             @id @default(uuid()) @db.Uuid
+  email        String             @unique @db.VarChar(320)
+  displayName  String?            @db.VarChar(200)
+  passwordHash String?            @db.VarChar(255)
+  status       UserStatus         @default(INVITED)
+  platformRole PlatformRole?
+  memberships  SchoolMembership[]
+  createdAt    DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime           @updatedAt @db.Timestamptz(3)
+}
+
+model SchoolMembership {
+  schoolId  String     @db.Uuid
+  userId    String     @db.Uuid
+  role      SchoolRole
+  createdAt DateTime   @default(now()) @db.Timestamptz(3)
+  school    School     @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([schoolId, userId])
+  @@index([userId])
+}

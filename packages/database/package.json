@@ -1,0 +1,25 @@
+{
+  "name": "@smis/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "prisma generate",
+    "db:generate": "prisma generate",
+    "db:format": "prisma format",
+    "db:validate": "prisma validate",
+    "db:deploy": "prisma migrate deploy"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/pg": "8.15.5",
+    "dotenv": "18.0.10",
+    "prisma": "7.10.1",
+    "tsx": "4.20.6",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.expo/
+web-build/
+.turbo/
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+apps/*/android/
+apps/*/ios/
+packages/database/generated/
