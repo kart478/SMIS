@@ -19,6 +19,7 @@ import {
   type StudentRecord,
 } from "./student-management-model";
 import { useStudentManagement } from "./student-management-store";
+import { useAttendanceManagement } from "./attendance-management-store";
 import {
   FeedbackMessage,
   StudentAvatar,
@@ -75,6 +76,20 @@ export function StudentProfile({
 }) {
   const [activeTab, setActiveTab] = useState<ProfileTab>("personal");
   const [editing, setEditing] = useState(false);
+  const attendance = useAttendanceManagement();
+  const studentAttendance = attendance.records.filter(
+    (record) =>
+      record.schoolId === student.schoolId &&
+      record.personType === "student" &&
+      record.personId === student.id,
+  );
+  const presentDays = studentAttendance.filter((record) => record.status === "present").length;
+  const absentDays = studentAttendance.filter((record) => record.status === "absent").length;
+  const lateDays = studentAttendance.filter((record) => record.status === "late").length;
+  const excusedDays = studentAttendance.filter((record) => record.status === "excused").length;
+  const attendancePercent = studentAttendance.length
+    ? Math.round(((presentDays + lateDays + excusedDays) / studentAttendance.length) * 100)
+    : 0;
   const teacherView = role === "teacher";
   const visibleTabs = profileTabs.filter(
     (tab) => !teacherView || !tab.restricted,
@@ -376,11 +391,14 @@ export function StudentProfile({
 
         {active === "learning" && (
           <div className="student-placeholder-grid">
-            <FutureModuleCard
-              icon={CalendarDays}
-              title="Attendance"
-              description="Attendance summaries and authorised class records will appear here when the attendance module is connected."
-            />
+            <ProfileCard title="Attendance summary">
+              <ProfileValue label="Sessions recorded" value={String(studentAttendance.length)} />
+              <ProfileValue label="Present" value={String(presentDays)} />
+              <ProfileValue label="Absent" value={String(absentDays)} />
+              <ProfileValue label="Late" value={String(lateDays)} />
+              <ProfileValue label="Excused" value={String(excusedDays)} />
+              <ProfileValue label="Attendance percentage" value={`${attendancePercent}%`} />
+            </ProfileCard>
             <FutureModuleCard
               icon={GraduationCap}
               title="Assessment results"

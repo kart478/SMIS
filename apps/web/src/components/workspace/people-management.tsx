@@ -47,6 +47,7 @@ import {
 } from "./people-management-model";
 import { usePeopleManagement } from "./people-management-store";
 import { useStudentManagement } from "./student-management-store";
+import { useAttendanceManagement } from "./attendance-management-store";
 import {
   StudentAvatar,
   StudentButton,
@@ -100,6 +101,7 @@ const profileTabs = [
   "Assigned classes",
   "Assigned subjects",
   "Timetable",
+  "Attendance",
   "Emergency contact",
   "Documents",
   "Employment history",
@@ -983,6 +985,17 @@ function EmployeeProfile({
   onClose: () => void;
 }) {
   const [tab, setTab] = useState<ProfileTab>("Personal");
+  const attendance = useAttendanceManagement();
+  const staffAttendance = attendance.records.filter(
+    (record) =>
+      record.schoolId === person.schoolId &&
+      record.personType === "staff" &&
+      record.personId === person.id,
+  );
+  const staffPresent = staffAttendance.filter((record) => record.status === "present").length;
+  const staffAbsent = staffAttendance.filter((record) => record.status === "absent").length;
+  const staffLate = staffAttendance.filter((record) => record.status === "late").length;
+  const staffExcused = staffAttendance.filter((record) => record.status === "excused").length;
   const personAssignments = assignments.filter(
     (assignment) =>
       assignment.schoolId === person.schoolId &&
@@ -1120,6 +1133,21 @@ function EmployeeProfile({
                 Timetable lessons will appear here when the timetable module is
                 connected.
               </span>
+            </div>
+          )}
+          {tab === "Attendance" && (
+            <div className="people-profile-grid">
+              {detail("Sessions recorded", staffAttendance.length)}
+              {detail("Present", staffPresent)}
+              {detail("Absent", staffAbsent)}
+              {detail("Late", staffLate)}
+              {detail("Excused", staffExcused)}
+              {detail(
+                "Attendance percentage",
+                staffAttendance.length
+                  ? `${Math.round(((staffPresent + staffLate + staffExcused) / staffAttendance.length) * 100)}%`
+                  : "0%",
+              )}
             </div>
           )}
           {tab === "Emergency contact" && (

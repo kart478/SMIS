@@ -21,6 +21,8 @@ import { AcademicManagementModule } from "./academic-management";
 import { AcademicManagementProvider } from "./academic-management-store";
 import { TeachingOperationsModule } from "./teaching-operations";
 import { TeachingOperationsProvider } from "./teaching-operations-store";
+import { AttendanceManagementModule } from "./attendance-management";
+import { AttendanceManagementProvider } from "./attendance-management-store";
 
 export function WorkspaceShell() {
   const router = useRouter();
@@ -65,6 +67,7 @@ export function WorkspaceShell() {
       <PeopleManagementProvider>
         <AcademicManagementProvider>
         <TeachingOperationsProvider>
+        <AttendanceManagementProvider>
         <div
           className={`workspace-app-shell${
             sidebarCollapsed ? " sidebar-is-collapsed" : ""
@@ -153,8 +156,13 @@ export function WorkspaceShell() {
                   school={school}
                   userName={user.name}
                 />
-              ) : activeView === "attendance" ||
-                activeView === "timetable" ||
+              ) : activeView === "attendance" ? (
+                <AttendanceManagementModule
+                  actor={user.name}
+                  role={role}
+                  school={school}
+                />
+              ) : activeView === "timetable" ||
                 activeView === "exams" ||
                 activeView === "results" ||
                 activeView === "assignments" ||
@@ -185,6 +193,7 @@ export function WorkspaceShell() {
             </footer>
           </div>
         </div>
+        </AttendanceManagementProvider>
         </TeachingOperationsProvider>
         </AcademicManagementProvider>
       </PeopleManagementProvider>
