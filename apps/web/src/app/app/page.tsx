@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { WorkspaceShell } from "../../components/workspace/workspace-shell";
 import "../../components/workspace/workspace.css";
 import "../../components/workspace/student-management.css";
+import "../../components/workspace/people-management.css";
 
 export const metadata: Metadata = {
   title: "Demonstration workspace",

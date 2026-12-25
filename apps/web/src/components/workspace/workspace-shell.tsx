@@ -15,6 +15,8 @@ import { WorkspaceSidebar } from "./workspace-sidebar";
 import { WorkspaceTopbar } from "./workspace-topbar";
 import { StudentManagementModule } from "./student-management-module";
 import { StudentManagementProvider } from "./student-management-store";
+import { PeopleManagementModule } from "./people-management";
+import { PeopleManagementProvider } from "./people-management-store";
 
 export function WorkspaceShell() {
   const router = useRouter();
@@ -55,90 +57,99 @@ export function WorkspaceShell() {
 
   return (
     <StudentManagementProvider>
-      <div
-        className={`workspace-app-shell${
-          sidebarCollapsed ? " sidebar-is-collapsed" : ""
-        }`}
-      >
-        <WorkspaceSidebar
-          activeView={activeView}
-          collapsed={sidebarCollapsed}
-          mobileOpen={mobileNavigationOpen}
-          onCloseMobile={() => setMobileNavigationOpen(false)}
-          onLogout={returnToLogin}
-          onNavigate={navigateTo}
-          onToggleCollapsed={() =>
-            setSidebarCollapsed((collapsed) => !collapsed)
-          }
-          role={role}
-          school={school}
-        />
-        <div className="workspace-main-column">
-          <div className="workspace-demo-banner">
-            <span>
-              <span aria-hidden="true" className="demo-flag-dot" />
-              Demonstration workspace
-            </span>
-            <p>
-              Sample school information only. No account or school records are
-              connected.
-            </p>
-          </div>
-          <WorkspaceTopbar
+      <PeopleManagementProvider>
+        <div
+          className={`workspace-app-shell${
+            sidebarCollapsed ? " sidebar-is-collapsed" : ""
+          }`}
+        >
+          <WorkspaceSidebar
             activeView={activeView}
-            initials={user.initials}
+            collapsed={sidebarCollapsed}
+            mobileOpen={mobileNavigationOpen}
+            onCloseMobile={() => setMobileNavigationOpen(false)}
             onLogout={returnToLogin}
             onNavigate={navigateTo}
-            onOpenMobileNavigation={() => setMobileNavigationOpen(true)}
-            onPeriodChange={setPeriod}
-            onRoleChange={changeRole}
-            onSchoolChange={setActiveSchoolId}
-            period={period}
+            onToggleCollapsed={() =>
+              setSidebarCollapsed((collapsed) => !collapsed)
+            }
             role={role}
             school={school}
-            schoolOptions={schoolOptions}
-            userName={user.name}
-            userTitle={user.title}
           />
-          <main className="workspace-content">
-            {activeView === "students" ||
-            activeView === "admissions" ||
-            activeView === "classes" ? (
-              <StudentManagementModule
-                activeView={activeView}
-                onNavigate={navigateTo}
-                period={period}
-                role={role}
-                school={school}
-              />
-            ) : activeView === "dashboard" ? (
-              <RoleDashboard
-                onNavigate={navigateTo}
-                period={period}
-                role={role}
-                school={school}
-                userName={user.name}
-              />
-            ) : (
-              <ModulePreview
-                onNavigate={navigateTo}
-                role={role}
-                view={activeView}
-              />
-            )}
-          </main>
-          <footer className="workspace-footer">
-            <span>SMIS · School, in sync</span>
-            <span>
-              {roleOption.scope === "platform"
-                ? "Platform-level preview"
-                : `${school?.name ?? "School workspace"} · ${
-                    period === "term" ? "Term 1" : "Full academic year"
-                  }, 2026/27`}
-            </span>
-          </footer>
+          <div className="workspace-main-column">
+            <div className="workspace-demo-banner">
+              <span>
+                <span aria-hidden="true" className="demo-flag-dot" />
+                Demonstration workspace
+              </span>
+              <p>
+                Sample school information only. No account or school records are
+                connected.
+              </p>
+            </div>
+            <WorkspaceTopbar
+              activeView={activeView}
+              initials={user.initials}
+              onLogout={returnToLogin}
+              onNavigate={navigateTo}
+              onOpenMobileNavigation={() => setMobileNavigationOpen(true)}
+              onPeriodChange={setPeriod}
+              onRoleChange={changeRole}
+              onSchoolChange={setActiveSchoolId}
+              period={period}
+              role={role}
+              school={school}
+              schoolOptions={schoolOptions}
+              userName={user.name}
+              userTitle={user.title}
+            />
+            <main className="workspace-content">
+              {activeView === "staff" || activeView === "parents" ? (
+                <PeopleManagementModule
+                  actor={user.name}
+                  activeView={activeView}
+                  role={role}
+                  school={school}
+                />
+              ) : activeView === "students" ||
+                activeView === "admissions" ||
+                activeView === "classes" ? (
+                <StudentManagementModule
+                  activeView={activeView}
+                  onNavigate={navigateTo}
+                  period={period}
+                  role={role}
+                  school={school}
+                />
+              ) : activeView === "dashboard" ? (
+                <RoleDashboard
+                  onNavigate={navigateTo}
+                  period={period}
+                  role={role}
+                  school={school}
+                  userName={user.name}
+                />
+              ) : (
+                <ModulePreview
+                  onNavigate={navigateTo}
+                  role={role}
+                  view={activeView}
+                />
+              )}
+            </main>
+            <footer className="workspace-footer">
+              <span>SMIS · School, in sync</span>
+              <span>
+                {roleOption.scope === "platform"
+                  ? "Platform-level preview"
+                  : `${school?.name ?? "School workspace"} · ${
+                      period === "term" ? "Term 1" : "Full academic year"
+                    }, 2026/27`}
+              </span>
+            </footer>
+          </div>
         </div>
-      </div>
+      </PeopleManagementProvider>
     </StudentManagementProvider>
   );
 }

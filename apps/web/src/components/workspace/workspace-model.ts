@@ -455,8 +455,9 @@ export const workspaceViews: Record<
     description: "The trusted adults connected to learners.",
   },
   staff: {
-    title: "Teachers & staff",
-    description: "Staff profiles, teaching roles, and assignments.",
+    title: "People management",
+    description:
+      "Manage teachers, school staff, parents, guardians, and employment.",
   },
   "academic-year": {
     title: "Academic years",
