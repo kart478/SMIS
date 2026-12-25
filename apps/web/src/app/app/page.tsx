@@ -6,6 +6,7 @@ import "../../components/workspace/people-management.css";
 import "../../components/workspace/academic-management.css";
 import "../../components/workspace/teaching-operations.css";
 import "../../components/workspace/attendance-management.css";
+import "../../components/workspace/timetable-management.css";
 
 export const metadata: Metadata = {
   title: "Demonstration workspace",

@@ -1,0 +1,92 @@
+.timetable-management { display: grid; gap: 1rem; }
+.timetable-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.timetable-header h1 { margin: 0.2rem 0 0.25rem; color: #172554; }
+.timetable-header p { margin: 0; color: #68738a; font-size: 0.78rem; }
+.timetable-eyebrow { color: #d4a843; font-size: 0.62rem; font-weight: 850; letter-spacing: 0.12em; text-transform: uppercase; }
+.timetable-header-actions { display: flex; gap: 0.5rem; }
+.timetable-primary, .timetable-secondary {
+  display: inline-flex; min-height: 38px; align-items: center; justify-content: center; gap: 0.38rem;
+  border-radius: 8px; cursor: pointer; padding: 0 0.8rem; font-size: 0.72rem; font-weight: 800;
+}
+.timetable-primary { border: 1px solid #263b68; background: #263b68; color: #fff; }
+.timetable-secondary { border: 1px solid #dde3ea; background: #fff; color: #263b68; }
+.timetable-tabs { display: flex; gap: 0.35rem; border-bottom: 1px solid #e5e9ef; overflow-x: auto; }
+.timetable-tabs button {
+  min-height: 42px; border: 0; border-bottom: 2px solid transparent; background: transparent;
+  color: #68738a; cursor: pointer; font-size: 0.74rem; white-space: nowrap;
+}
+.timetable-tabs button.is-active { border-bottom-color: #d4a843; color: #172554; font-weight: 800; }
+.timetable-toolbar { display: flex; align-items: end; gap: 0.65rem; flex-wrap: wrap; }
+.timetable-toolbar label, .timetable-settings label, .timetable-form-grid label {
+  display: grid; gap: 0.32rem; color: #68738a; font-size: 0.66rem; font-weight: 750;
+}
+.timetable-toolbar select, .timetable-settings input, .timetable-form-grid input, .timetable-form-grid select {
+  min-height: 38px; border: 1px solid #dde3ea; border-radius: 8px; background: #fff;
+  color: #172554; padding: 0 0.65rem; font: inherit;
+}
+.timetable-grid-wrap { overflow-x: auto; border: 1px solid #e8ecf1; border-radius: 12px; background: #fff; }
+.timetable-grid {
+  display: grid; min-width: 860px;
+  grid-template-columns: 110px repeat(5, minmax(145px, 1fr));
+}
+.timetable-grid-heading {
+  min-height: 42px; display: flex; align-items: center; justify-content: center;
+  border-right: 1px solid #edf0f4; border-bottom: 1px solid #edf0f4;
+  background: #f8f9fb; color: #7a8497; font-size: 0.64rem; font-weight: 800; text-transform: uppercase;
+}
+.timetable-grid-row { display: contents; }
+.timetable-time {
+  min-height: 116px; display: grid; align-content: center; gap: 0.25rem;
+  border-right: 1px solid #edf0f4; border-bottom: 1px solid #edf0f4; padding: 0.65rem;
+}
+.timetable-time strong { color: #263b68; font-size: 0.68rem; }
+.timetable-time span { color: #8490a3; font-size: 0.62rem; }
+.timetable-slot {
+  position: relative; min-height: 116px; border: 0; border-right: 1px solid #edf0f4; border-bottom: 1px solid #edf0f4;
+  background: #fff; padding: 0.75rem; text-align: left;
+}
+.timetable-slot--empty { color: #adb5c2; cursor: pointer; font-size: 0.64rem; }
+.timetable-slot--draft { border-top: 3px solid #d4a843; background: #fffdf7; }
+.timetable-slot--published { border-top: 3px solid #263b68; background: #f7f9fc; }
+.timetable-slot strong, .timetable-slot span, .timetable-slot small { display: block; }
+.timetable-slot strong { color: #172554; font-size: 0.75rem; }
+.timetable-slot span { margin-top: 0.32rem; color: #526078; font-size: 0.64rem; }
+.timetable-slot small { margin-top: 0.25rem; color: #8490a3; font-size: 0.58rem; }
+.timetable-slot b { display: inline-flex; align-items: center; gap: 0.2rem; margin-top: 0.45rem; color: #263b68; font-size: 0.58rem; }
+.timetable-remove {
+  position: absolute; right: 6px; bottom: 6px; width: 28px; height: 28px; display: grid; place-items: center;
+  border: 1px solid #e1e5ea; border-radius: 7px; background: #fff; color: #8b5a5a; cursor: pointer;
+}
+.timetable-actions { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; }
+.timetable-actions span { color: #8490a3; font-size: 0.68rem; }
+.timetable-settings {
+  display: grid; grid-template-columns: repeat(3, minmax(180px, 1fr)); align-items: end; gap: 0.8rem;
+  border: 1px solid #e5e9ef; border-radius: 14px; background: #fff; padding: 1rem;
+}
+.timetable-operating-days {
+  grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 0.55rem;
+  border: 1px solid #edf0f4; border-radius: 10px; margin: 0; padding: 0.7rem;
+}
+.timetable-operating-days legend { color: #68738a; font-size: 0.66rem; font-weight: 750; }
+.timetable-operating-days label { display: inline-flex; align-items: center; gap: 0.35rem; }
+.timetable-error { margin: 0; border: 1px solid #ead3b2; border-radius: 8px; background: #fff8ea; color: #85611e; padding: 0.7rem; font-size: 0.72rem; }
+.timetable-empty { color: #8490a3; font-size: 0.72rem; text-align: center; padding: 1.2rem; }
+.timetable-modal-backdrop {
+  position: fixed; z-index: 100; inset: 0; display: grid; place-items: center;
+  background: rgb(23 37 84 / 28%); backdrop-filter: blur(3px); padding: 1rem;
+}
+.timetable-modal { width: min(720px, 100%); max-height: 90vh; overflow-y: auto; border-radius: 16px; background: #fff; box-shadow: 0 24px 70px rgb(23 37 84 / 24%); }
+.timetable-modal--small { width: min(540px, 100%); }
+.timetable-modal header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #edf0f4; padding: 1rem; }
+.timetable-modal header h2 { margin: 0.2rem 0 0; color: #172554; font-size: 1rem; }
+.timetable-modal header button { border: 0; background: transparent; color: #68738a; cursor: pointer; }
+.timetable-modal form { display: grid; gap: 0.8rem; padding: 1rem; }
+.timetable-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.timetable-modal footer { display: flex; justify-content: flex-end; gap: 0.5rem; border-top: 1px solid #edf0f4; padding-top: 0.8rem; }
+@media (max-width: 760px) {
+  .timetable-header { align-items: flex-start; flex-direction: column; }
+  .timetable-settings, .timetable-form-grid { grid-template-columns: 1fr; }
+  .timetable-actions { align-items: flex-start; flex-direction: column; }
+  .timetable-header-actions { width: 100%; }
+  .timetable-header-actions button { flex: 1; }
+}
