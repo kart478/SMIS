@@ -4,6 +4,7 @@ import "../../components/workspace/workspace.css";
 import "../../components/workspace/student-management.css";
 import "../../components/workspace/people-management.css";
 import "../../components/workspace/academic-management.css";
+import "../../components/workspace/teaching-operations.css";
 
 export const metadata: Metadata = {
   title: "Demonstration workspace",

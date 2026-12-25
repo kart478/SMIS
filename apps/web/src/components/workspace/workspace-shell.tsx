@@ -19,6 +19,8 @@ import { PeopleManagementModule } from "./people-management";
 import { PeopleManagementProvider } from "./people-management-store";
 import { AcademicManagementModule } from "./academic-management";
 import { AcademicManagementProvider } from "./academic-management-store";
+import { TeachingOperationsModule } from "./teaching-operations";
+import { TeachingOperationsProvider } from "./teaching-operations-store";
 
 export function WorkspaceShell() {
   const router = useRouter();
@@ -62,6 +64,7 @@ export function WorkspaceShell() {
     <StudentManagementProvider>
       <PeopleManagementProvider>
         <AcademicManagementProvider>
+        <TeachingOperationsProvider>
         <div
           className={`workspace-app-shell${
             sidebarCollapsed ? " sidebar-is-collapsed" : ""
@@ -130,7 +133,10 @@ export function WorkspaceShell() {
                 activeView === "curriculum" ||
                 activeView === "calendar" ||
                 activeView === "academic-reports" ||
-                activeView === "assignments" ||
+                (activeView === "assignments" &&
+                  (role === "school_owner" ||
+                    role === "school_administrator" ||
+                    role === "headteacher")) ||
                 activeView === "my-classes" ? (
                 <AcademicManagementModule
                   activeView={activeView}
@@ -146,6 +152,18 @@ export function WorkspaceShell() {
                   role={role}
                   school={school}
                   userName={user.name}
+                />
+              ) : activeView === "attendance" ||
+                activeView === "timetable" ||
+                activeView === "exams" ||
+                activeView === "results" ||
+                activeView === "assignments" ||
+                activeView === "my-learning" ? (
+                <TeachingOperationsModule
+                  activeView={activeView}
+                  onNavigate={navigateTo}
+                  role={role}
+                  school={school}
                 />
               ) : (
                 <ModulePreview
@@ -167,6 +185,7 @@ export function WorkspaceShell() {
             </footer>
           </div>
         </div>
+        </TeachingOperationsProvider>
         </AcademicManagementProvider>
       </PeopleManagementProvider>
     </StudentManagementProvider>
