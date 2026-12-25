@@ -1,0 +1,2 @@
+# SMIS
+school management system
