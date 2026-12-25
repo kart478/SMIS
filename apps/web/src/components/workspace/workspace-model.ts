@@ -104,6 +104,10 @@ export type WorkspaceViewId =
   | "staff"
   | "academic-year"
   | "classes"
+  | "subjects"
+  | "curriculum"
+  | "calendar"
+  | "academic-reports"
   | "attendance"
   | "timetable"
   | "exams"
@@ -274,11 +278,15 @@ const navigation: Record<RoleId, WorkspaceNavGroup[]> = {
       items: [
         item("academic-year", "Academic years", CalendarRange),
         item("classes", "Classes & subjects", BookOpen),
+        item("subjects", "Subjects", BookOpen),
+        item("curriculum", "Curriculum", ClipboardList),
+        item("calendar", "Academic calendar", CalendarDays),
         item("attendance", "Attendance", ClipboardCheck),
         item("timetable", "Timetable", CalendarDays),
         item("exams", "Examinations", ClipboardList),
         item("results", "Results & reports", FileText),
-        item("assignments", "Assignments", ClipboardList),
+        item("assignments", "Teacher assignments", Users),
+        item("academic-reports", "Academic reports", ChartNoAxesCombined),
       ],
     },
     {
@@ -309,11 +317,15 @@ const navigation: Record<RoleId, WorkspaceNavGroup[]> = {
       items: [
         item("academic-year", "Academic years", CalendarRange),
         item("classes", "Classes & subjects", BookOpen),
+        item("subjects", "Subjects", BookOpen),
+        item("curriculum", "Curriculum", ClipboardList),
+        item("calendar", "Academic calendar", CalendarDays),
         item("attendance", "Attendance", ClipboardCheck),
         item("timetable", "Timetable", CalendarDays),
         item("exams", "Examinations", ClipboardList),
         item("results", "Results & reports", FileText),
-        item("assignments", "Assignments", ClipboardList),
+        item("assignments", "Teacher assignments", Users),
+        item("academic-reports", "Academic reports", ChartNoAxesCombined),
       ],
     },
     {
@@ -341,10 +353,15 @@ const navigation: Record<RoleId, WorkspaceNavGroup[]> = {
     {
       label: "Academic leadership",
       items: [
+        item("academic-year", "Academic calendar", CalendarRange),
+        item("classes", "Classes & streams", School),
+        item("subjects", "Subjects", BookOpen),
+        item("assignments", "Teacher assignments", Users),
+        item("calendar", "School calendar", CalendarDays),
         item("timetable", "Timetable", CalendarDays),
         item("exams", "Examinations", ClipboardList),
         item("results", "Results & reports", FileText),
-        item("assignments", "Assignments", ClipboardList),
+        item("academic-reports", "Academic reports", ChartNoAxesCombined),
         item("communications", "Announcements", MessageSquareText),
         item("reports", "Reports & analytics", ChartNoAxesCombined),
       ],
@@ -379,7 +396,11 @@ const navigation: Record<RoleId, WorkspaceNavGroup[]> = {
     },
     {
       label: "School",
-      items: [item("communications", "Announcements", MessageSquareText)],
+      items: [
+        item("classes", "Academic information", School),
+        item("academic-reports", "Academic reports", ChartNoAxesCombined),
+        item("communications", "Announcements", MessageSquareText),
+      ],
     },
   ],
   parent: [
@@ -466,6 +487,22 @@ export const workspaceViews: Record<
   classes: {
     title: "Classes & subjects",
     description: "Class levels, streams, and subject organisation.",
+  },
+  subjects: {
+    title: "Subject management",
+    description: "Configure the school subject catalogue and class offerings.",
+  },
+  curriculum: {
+    title: "Curriculum",
+    description: "Organise subjects and learning areas by educational level.",
+  },
+  calendar: {
+    title: "Academic calendar",
+    description: "School events, examinations, holidays and vacations.",
+  },
+  "academic-reports": {
+    title: "Academic reports",
+    description: "Enrolment, occupancy, subject and assignment overview.",
   },
   attendance: {
     title: "Attendance",

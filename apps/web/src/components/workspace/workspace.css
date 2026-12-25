@@ -1,11 +1,11 @@
 .workspace-app-shell {
-  --workspace-ocean: #123b5d;
-  --workspace-blue: #2878a8;
-  --workspace-sky: #76b9d5;
-  --workspace-mist: #eaf5fa;
-  --workspace-ink: #17364b;
-  --workspace-muted: #718897;
-  --workspace-border: #e3edf2;
+  --workspace-ocean: #172554;
+  --workspace-blue: #263b68;
+  --workspace-sky: #d4a843;
+  --workspace-mist: #f8f7f2;
+  --workspace-ink: #172554;
+  --workspace-muted: #68738a;
+  --workspace-border: #e5e7eb;
   display: flex;
   min-height: 100vh;
   background: #f5f8fa;

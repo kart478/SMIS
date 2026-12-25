@@ -17,6 +17,8 @@ import { StudentManagementModule } from "./student-management-module";
 import { StudentManagementProvider } from "./student-management-store";
 import { PeopleManagementModule } from "./people-management";
 import { PeopleManagementProvider } from "./people-management-store";
+import { AcademicManagementModule } from "./academic-management";
+import { AcademicManagementProvider } from "./academic-management-store";
 
 export function WorkspaceShell() {
   const router = useRouter();
@@ -37,7 +39,8 @@ export function WorkspaceShell() {
   );
   const school =
     schoolOptions.find((option) => option.id === activeSchoolId) ??
-    schoolOptions[0];
+    schoolOptions[0] ??
+    demoSchools[0]!;
   const activePage = workspaceViews[activeView];
 
   function changeRole(nextRole: RoleId) {
@@ -58,6 +61,7 @@ export function WorkspaceShell() {
   return (
     <StudentManagementProvider>
       <PeopleManagementProvider>
+        <AcademicManagementProvider>
         <div
           className={`workspace-app-shell${
             sidebarCollapsed ? " sidebar-is-collapsed" : ""
@@ -112,12 +116,26 @@ export function WorkspaceShell() {
                   school={school}
                 />
               ) : activeView === "students" ||
-                activeView === "admissions" ||
-                activeView === "classes" ? (
+                activeView === "admissions" ? (
                 <StudentManagementModule
                   activeView={activeView}
                   onNavigate={navigateTo}
                   period={period}
+                  role={role}
+                  school={school}
+                />
+              ) : activeView === "academic-year" ||
+                activeView === "classes" ||
+                activeView === "subjects" ||
+                activeView === "curriculum" ||
+                activeView === "calendar" ||
+                activeView === "academic-reports" ||
+                activeView === "assignments" ||
+                activeView === "my-classes" ? (
+                <AcademicManagementModule
+                  activeView={activeView}
+                  actor={user.name}
+                  onNavigate={navigateTo}
                   role={role}
                   school={school}
                 />
@@ -149,6 +167,7 @@ export function WorkspaceShell() {
             </footer>
           </div>
         </div>
+        </AcademicManagementProvider>
       </PeopleManagementProvider>
     </StudentManagementProvider>
   );

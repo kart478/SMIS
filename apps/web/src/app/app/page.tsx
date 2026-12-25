@@ -3,6 +3,7 @@ import { WorkspaceShell } from "../../components/workspace/workspace-shell";
 import "../../components/workspace/workspace.css";
 import "../../components/workspace/student-management.css";
 import "../../components/workspace/people-management.css";
+import "../../components/workspace/academic-management.css";
 
 export const metadata: Metadata = {
   title: "Demonstration workspace",
